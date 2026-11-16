@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Timeline of the Indian Problem</title>
+<meta name="description" content="U.S. treaties with Native nations, the land they carried, the prices they stated and the wars that outlasted them, 1784 to 1911">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..500;1,8..60,400..500&amp;display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --page:#ffffff; --ink:#2d2d2d; --secondary:#5a5a5a; --muted:#8a8a8a; --axis:#7d7d7d;
+    --brick:#a8432f; --salmon:#e39a86; --blush:#f6e3dc; --gray:#a3a3a3; --hover:#f3f1ef;
+    --serif:"Source Serif 4",Georgia,serif; --sans:Arial,Helvetica,sans-serif;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--page); color:var(--ink); font:400 16px/1.6 var(--sans); -webkit-font-smoothing:antialiased; }
+  main { max-width:1140px; margin:auto; padding:0 clamp(18px,4vw,40px) 72px; }
+  h1,h2,h3 { margin:0; font-family:var(--serif); font-weight:400; letter-spacing:-.012em; text-wrap:balance; }
+  h1 { font-size:clamp(34px,4.6vw,56px); line-height:1.08; }
+  h2 { font-size:clamp(24px,2.6vw,31px); line-height:1.2; max-width:24em; }
+  h3 { font-size:21px; line-height:1.25; }
+  p { margin:0; }
+  a { color:inherit; text-underline-offset:2px; text-decoration-thickness:.5px; }
+  a:hover { color:var(--brick); }
+  :focus-visible { outline:2px solid var(--brick); outline-offset:3px; }
+
+  header { padding:clamp(44px,8vw,96px) 0 0; max-width:880px; }
+  .standfirst { margin-top:22px; font:400 clamp(19px,1.9vw,23px)/1.45 var(--serif); color:var(--ink); max-width:34em; }
+  .intro { margin-top:16px; max-width:44em; color:var(--secondary); }
+
+  .figures { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:28px clamp(20px,3vw,44px); margin:clamp(40px,6vw,64px) 0 0; padding:0; list-style:none; }
+  .figures strong { display:block; font:400 clamp(30px,3.6vw,44px)/1.05 var(--serif); letter-spacing:-.02em; font-variant-numeric:lining-nums; }
+  .figures span { display:block; margin-top:8px; font-size:14px; line-height:1.4; color:var(--secondary); max-width:17em; }
+
+  section { margin-top:clamp(64px,9vw,112px); }
+  .lede { margin-top:14px; max-width:44em; color:var(--secondary); }
+  .figure-title { margin-top:30px; font:400 15px/1.4 var(--sans); color:var(--ink); }
+  .scroll { overflow-x:auto; margin-top:6px; }
+  svg { display:block; width:100%; min-width:720px; font-family:var(--sans); overflow:visible; }
+  svg text { fill:var(--secondary); font-size:11.5px; font-variant-numeric:tabular-nums; }
+  svg .panel-title { fill:var(--ink); font-size:12.5px; }
+  svg .era-label { fill:var(--muted); font-size:12px; }
+  svg .mark-label { font-size:11px; fill:var(--secondary); }
+  .axis-line { stroke:var(--axis); stroke-width:.7; fill:none; }
+  .hit { fill:transparent; cursor:pointer; outline:none; }
+  .band { fill:var(--hover); pointer-events:none; }
+  .band.pinned { fill:var(--blush); }
+  .event-dot { cursor:pointer; stroke:var(--brick); stroke-width:.7; }
+  .event-dot.treaty { fill:var(--brick); }
+  .event-dot.statute { fill:var(--page); }
+  .price-dot { stroke-width:.7; cursor:default; }
+  .note { margin-top:10px; font-size:12px; line-height:1.5; color:var(--muted); max-width:78em; }
+
+  .selection { margin-top:26px; display:grid; grid-template-columns:minmax(180px,250px) minmax(0,1fr); gap:10px clamp(24px,4vw,56px); }
+  .selection h3 { font-size:30px; }
+  .selection .tally { margin-top:6px; font-size:14px; color:var(--secondary); }
+  .selection ol { margin:4px 0 0; padding:0; list-style:none; columns:2 300px; column-gap:40px; font-size:14px; line-height:1.45; }
+  .selection li { break-inside:avoid; padding:0 0 10px; }
+  .selection li small { display:block; color:var(--secondary); font-size:13px; }
+  .selection .status { color:var(--brick); }
+  .selection .status.outside { color:var(--muted); }
+
+  .era { display:grid; grid-template-columns:minmax(180px,250px) minmax(0,1fr); gap:18px clamp(24px,4vw,56px); margin-top:clamp(40px,5vw,60px); }
+  .era-years { font:400 30px/1.1 var(--serif); letter-spacing:-.015em; font-variant-numeric:lining-nums; }
+  .era dl { margin:14px 0 0; font-size:14px; line-height:1.35; }
+  .era dt { color:var(--secondary); }
+  .era dd { margin:0 0 10px; font:400 19px/1.3 var(--serif); font-variant-numeric:lining-nums; }
+  .era-body { max-width:43em; }
+  .era-body p { margin-top:10px; }
+  .events { margin:22px 0 0; padding:0; list-style:none; }
+  .events li { display:grid; grid-template-columns:52px minmax(0,1fr); padding:5px 0; }
+  .events time { font:400 16px/26px var(--serif); color:var(--secondary); font-variant-numeric:lining-nums tabular-nums; }
+  .events summary { cursor:pointer; list-style:none; font:400 18px/26px var(--serif); display:inline-block; }
+  .events summary::-webkit-details-marker { display:none; }
+  .events summary::after { content:" +"; color:var(--brick); font:14px var(--sans); }
+  .events details[open] summary::after { content:" −"; }
+  .events summary:hover, .events details[open] summary { color:var(--brick); }
+  .events .statute summary { font-style:italic; }
+  .events details p { margin:4px 0 0; font-size:14.5px; line-height:1.5; color:var(--secondary); max-width:40em; }
+  .events details p:last-child { margin-bottom:8px; }
+
+  footer { margin-top:clamp(64px,9vw,112px); max-width:46em; font-size:13.5px; line-height:1.55; color:var(--secondary); }
+  footer h2 { font-size:22px; color:var(--ink); }
+  footer p { margin-top:10px; }
+
+  #tooltip { position:fixed; z-index:10; pointer-events:none; max-width:280px; padding:9px 11px; background:#fff; color:var(--ink); font-size:12.5px; line-height:1.45; box-shadow:0 6px 22px -8px rgba(0,0,0,.35); border-radius:3px; }
+  #tooltip b { display:block; font:400 16px/1.25 var(--serif); margin-bottom:3px; }
+  #tooltip span { display:block; color:var(--secondary); }
+
+  @media(max-width:760px) {
+    .figures { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .era, .selection { grid-template-columns:minmax(0,1fr); }
+    .era dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:20px; }
+  }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>A Timeline of the Indian Problem</h1>
+  <p class="standfirst">To the officials who made American Indian policy, the existence of Indigenous nations on land the United States meant to claim was as much a policy issue as it was a social one.</p>
+  <p class="intro">Throughout many speeches and writings, what to do about Native peoples came to be known as the “Indian problem,” and every proposed solution to this problem, in some way or another, sought the removal or destruction of Native peoples. Native peoples were “wild,” “barbaric,” “primitive,” and the land was wasted in their possession. In an influential essay published in the <cite>North American Review</cite>, Lewis Cass, who would later become Andrew Jackson’s Secretary of War, argued in 1830 that Native land in Native hands was “doomed to perpetual unproductiveness.”</p>
+  <p class="intro">In this milieu, the United States drove the southeastern nations westward by military force in the 1830s. After 1850 it was making war to confine the nations of the Plains and the Southwest to reservations. From 1887 it broke the reservations into allotments and sold the rest, and it took children into boarding schools designed to erase their languages and religions.</p>
+  <p class="intro">For almost a hundred years, treaties were an integral, if unequally negotiated, part of American Indian policy which had treated Indigenous nations as sovereign states. Ambassadors were sent out from Washington, D.C., to negotiate the terms of these treaties, and each had to be ratified by a two-thirds majority of the Senate, as provided in the U.S. Constitution. Between <span data-summary="first_ratified_year">1784</span> and <span data-summary="last_ratified_year">1868</span> the United States ratified <span data-summary="ratified">365</span> treaties with Native nations and took <span data-summary="total_acres">1.60 billion acres</span> of their land. The typical ratified treaty provided <span data-summary="median_price">1.8 cents</span> an acre. Treaty making as a policy came to an end in 1871. By the time of the Indian Appropriations Act, in a spirit of nationalist fervor following the end of the Civil War and faced with the remains of what they considered a “vanishing race,” Americans increasingly dismissed the idea of tribes as sovereign nations. In 1869, in a debate in the House for an appropriation bill for 1870, John A. Logan, Republican of Illinois, remarked that “the idea of this Government making treaties with bands of wild and roving Indians is simply preposterous and ridiculous.” The new kind of policy going forward was to offer either assimilation or annihilation. Francis Walker, who had served as Commissioner of Indian Affairs, later exemplified this when in 1874 he wrote that “with wild men, as with wild beasts, the question whether to fight, coax, or run, is a question merely of what is easiest or safest.” A prescient claim vindicated by the fact that half of the Army’s fighting with Native nations came after the last treaty was signed.</p>
+  <p class="intro"><a href="documents.html">Read the documents behind the policy</a>, from Cass’s “Removal of the Indians” to the Carlisle Indian School.</p>
+</header>
+
+<ul class="figures" id="figures"></ul>
+
+<section aria-labelledby="record-heading">
+  <h2 id="record-heading">Most land changed hands in a few years, and most Army engagements came after treaty-making ended</h2>
+  <p class="lede" id="record-lede"></p>
+  <p class="figure-title" id="record-title">Treaties signed, land ceded and Army engagements with Native opponents, by year, 1784 to 1911</p>
+  <div class="scroll"><svg id="record" role="group" aria-labelledby="record-title"></svg></div>
+  <p class="note" id="record-note"></p>
+  <div class="selection" id="selection" aria-live="polite"></div>
+</section>
+
+<section aria-labelledby="price-heading">
+  <h2 id="price-heading"></h2>
+  <p class="lede" id="price-lede"></p>
+  <p class="figure-title" id="price-title">Stated payment per acre ceded, by treaty, 1784 to 1868</p>
+  <div class="scroll"><svg id="price" role="group" aria-labelledby="price-title"></svg></div>
+  <p class="note" id="price-note"></p>
+</section>
+
+<section aria-labelledby="eras-heading">
+  <h2 id="eras-heading">Four periods of cession</h2>
+  <p class="lede">Select a treaty or statute to see its date, what the record shows and its source.</p>
+  <div id="eras"></div>
+</section>
+
+<footer aria-labelledby="references">
+  <h2 id="references">Sources</h2>
+  <p>Arthur Spirling. 2012. “U.S. Treaty Making with American Indians: Institutional Change and Relative Power, 1784–1911.” <cite>American Journal of Political Science</cite> 56 (1), 84–97. Treaty counts use the Great Sioux Nation project’s treaty index, derived from Spirling’s dataset, with payments read from each treaty text and audited by hand. <a href="https://doi.org/10.1111/j.1540-5907.2011.00558.x">Article and data citation</a>.</p>
+  <p>Charles C. Royce. 1899. <cite>Indian Land Cessions in the United States</cite>. Eighteenth Annual Report of the Bureau of American Ethnology, part 2. Acreage is measured from the U.S. Forest Service’s digitized Royce polygons, counting each tract once at its first cession, with Claudio Saunt’s <cite>The Invasion of America</cite> cross-references. <a href="https://www.loc.gov/item/13023487/">Library of Congress edition</a>.</p>
+  <p>Francis B. Heitman. 1903. <cite>Historical Register and Dictionary of the United States Army</cite>, volume 2, chronological list of battles and actions. Engagements classified by opponent in the project’s transcription.</p>
+  <p>U.S. <cite>Statutes at Large</cite>. Land Act of April 24, 1820, 3 Stat. 566, for the $1.25 minimum price of public land. Indian Removal Act, May 28, 1830, 4 Stat. 411. <a href="https://www.archives.gov/milestone-documents/jacksons-message-to-congress-on-indian-removal">National Archives context</a>. Indian appropriations acts of February 27, 1851 and March 3, 1871. <a href="https://www.govinfo.gov/content/pkg/STATUTE-9/pdf/STATUTE-9-Pg574-2.pdf">9 Stat. 574</a> and <a href="https://www.govinfo.gov/app/details/STATUTE-16/STATUTE-16-Pg544">16 Stat. 544</a>.</p>
+</footer>
+<noscript>This page requires JavaScript.</noscript>
+</main>
+<div id="tooltip" hidden></div>
+
+<script>
+const timeline = /*TIMELINE_DATA*/null;
+const { treaties, annual, eras, summary } = timeline;
+
+const chronology = [
+  { id:"V0001", title:"Treaty of Fort Stanwix", description:"The United States dictated terms to the Six Nations at Fort Stanwix after the Revolution." },
+  { id:"V0015", title:"Treaty of Greenville", description:"Twelve Native nations signed at Greenville a year after Fallen Timbers." },
+  { id:"V0055", title:"Treaty of Fort Jackson", description:"The treaty imposed a land cession on the Muscogee (Creek) Nation after Horseshoe Bend." },
+  { date:"1819-03-03", title:"Civilization Fund Act", description:"Funded instruction in agriculture and schooling for Native children as part of federal assimilation policy.", source:["3 Stat. 516","https://www.govinfo.gov/content/pkg/STATUTE-3/pdf/STATUTE-3-Pg516.pdf"] },
+  { date:"1830-05-28", title:"Indian Removal Act", description:"Authorized the president to negotiate exchanges of Native lands for territory west of the Mississippi.", source:["4 Stat. 411","https://www.archives.gov/milestone-documents/jacksons-message-to-congress-on-indian-removal"] },
+  { id:"V0153", title:"Treaty of Dancing Rabbit Creek", description:"The Choctaw ceded their remaining lands east of the Mississippi." },
+  { date:"1834-06-30", title:"Indian Trade and Intercourse Act", description:"Defined Indian country for purposes of the act and regulated trade, entry and land transactions.", source:["4 Stat. 729","https://www.govinfo.gov/content/pkg/STATUTE-4/pdf/STATUTE-4-Pg728-3.pdf"] },
+  { id:"V0238", title:"Treaty of La Pointe", description:"Lake Superior and Mississippi Chippewa ceded lands in the upper Great Lakes region." },
+  { date:"1851-02-27", title:"Indian Appropriations Act", description:"Funded the Indian Department and appropriated money to fulfill treaty obligations.", source:["9 Stat. 574","https://www.govinfo.gov/content/pkg/STATUTE-9/pdf/STATUTE-9-Pg574-2.pdf"] },
+  { id:"V0256", title:"Treaty of Fort Laramie", description:"The treaty recognized territories of several Plains nations." },
+  { id:"V0365", title:"Treaty of Fort Laramie", description:"The treaty set apart the Great Sioux Reservation." },
+  { date:"1871-03-03", title:"Indian Appropriations Act", description:"Ended federal treaty-making with Native nations and preserved existing treaty obligations.", source:["16 Stat. 544","https://www.govinfo.gov/app/details/STATUTE-16/STATUTE-16-Pg544"] },
+  { date:"1877-02-28", title:"Black Hills Act", description:"Congress ratified the agreement under which the United States took the Black Hills from the Great Sioux Reservation.", source:["19 Stat. 254","https://www.govinfo.gov/content/pkg/STATUTE-19/pdf/STATUTE-19-Pg254.pdf"] },
+  { date:"1887-02-08", title:"Dawes Act", description:"Authorized the division of reservation lands into individual allotments and provided for federal purchase of unallotted lands.", source:["24 Stat. 388","https://www.govinfo.gov/app/details/STATUTE-24/STATUTE-24-Pg388"] },
+  { date:"1889-03-02", title:"Sioux Act", description:"Divided the Great Sioux Reservation into separate reservations and provided for relinquishment of Sioux title to the remaining land.", source:["25 Stat. 888","https://www.govinfo.gov/content/pkg/STATUTE-25/pdf/STATUTE-25-Pg888.pdf"] }
+];
+const treatySources = {
+  V0001:["National Archives treaty record","https://catalog.archives.gov/id/183304376"],
+  V0015:["National Archives treaty record","https://catalog.archives.gov/id/170281462"],
+  V0055:["National Archives treaty record","https://catalog.archives.gov/id/183393123"],
+  V0153:["National Archives treaty record","https://catalog.archives.gov/id/176532909"],
+  V0238:["National Archives treaty record","https://catalog.archives.gov/id/68161617"],
+  V0365:["National Archives treaty record","https://catalog.archives.gov/id/183517089"],
+  V0256:["University of North Dakota treaty record","https://commons.und.edu/indigenous-gov-docs/index.8.html"]
+};
+const treatyById = new Map(treaties.map(treaty => [treaty.id, treaty]));
+chronology.forEach((event, index) => {
+  event.key = "event-" + index;
+  if (event.id) {
+    event.treaty = treatyById.get(event.id);
+    event.date = event.treaty.date;
+    event.source = treatySources[event.id];
+  } else event.statute = true;
+});
+chronology.sort((a, b) => a.date < b.date ? -1 : 1);
+
+// Formatting ####
+
+const whole = new Intl.NumberFormat("en-US");
+const longDate = new Intl.DateTimeFormat("en-US", { dateStyle:"long", timeZone:"UTC" });
+const acresText = acres => acres >= 1e9 ? (acres / 1e9).toFixed(2) + " billion acres"
+  : acres >= 1e6 ? (acres / 1e6).toFixed(1) + " million acres"
+  : whole.format(Math.round(acres)) + " acres";
+const millions = acres => Math.round(acres / 1e6) + " million";
+const dollarsText = dollars => dollars >= 1e6 ? "$" + (dollars / 1e6).toFixed(dollars % 1e6 ? 2 : 0) + " million" : "$" + whole.format(Math.round(dollars));
+const centsText = price => {
+  const cents = price * 100;
+  if (cents >= 100) return "$" + price.toFixed(2);
+  return (cents >= 10 ? cents.toFixed(0) : cents >= 1 ? cents.toFixed(1) : cents.toFixed(2)) + " cents";
+};
+const percent = share => Math.round(share * 100) + "%";
+const plural = (count, one, many) => whole.format(count) + " " + (count === 1 ? one : many);
+const dateOf = iso => longDate.format(new Date(iso));
+const statusLabel = { ratified:"Ratified treaty", unratified:"Signed, never ratified", agreement:"Agreement ratified by Congress" };
+const treatyLine = treaty => [treaty.nations.join(", "), treaty.place].filter(Boolean).join(" at ");
+const landAndPayment = treaty => [
+  treaty.acres ? acresText(treaty.acres) + " first ceded" : null,
+  treaty.payment === null || treaty.payment === undefined ? null
+    : treaty.payment === 0 ? "no payment stated" : dollarsText(treaty.payment) + " stated",
+  treaty.price ? centsText(treaty.price) + " an acre" : null
+].filter(Boolean).join(", ");
+
+// Opening text ####
+
+const erasByKey = Object.fromEntries(eras.map(era => [era.key, era]));
+const west = erasByKey.west, removal = erasByKey.removal, northwest = erasByKey.northwest, after = erasByKey.after;
+const openingValues = {
+  first_ratified_year: summary.first_ratified_year,
+  last_ratified_year: summary.last_ratified_year,
+  ratified: summary.ratified,
+  total_acres: acresText(summary.total_acres),
+  median_price: centsText(summary.median_price),
+};
+document.querySelectorAll("[data-summary]").forEach(element => { element.textContent = openingValues[element.dataset.summary]; });
+
+const figureItems = [
+  [whole.format(summary.ratified), `treaties ratified, ${summary.first_ratified_year} to ${summary.last_ratified_year}. Another ${summary.unratified} were signed and never ratified.`],
+  [(summary.total_acres / 1e9).toFixed(2) + " billion", `acres ceded by ${summary.last_cession_year}, ${percent(summary.treaty_acres / summary.total_acres)} of them under a ratified treaty.`],
+  [centsText(summary.median_price), `an acre, the median stated payment across ${summary.priced} ratified treaties. Public land sold for no less than $1.25.`],
+  [percent(summary.engagements_after_last_treaty / summary.engagements), `of ${whole.format(summary.engagements)} Army engagements with Native opponents came after the last treaty.`]
+];
+const figureList = document.querySelector("#figures");
+figureItems.forEach(([value, label]) => {
+  const item = figureList.appendChild(document.createElement("li"));
+  item.appendChild(document.createElement("strong")).textContent = value;
+  item.appendChild(document.createElement("span")).textContent = label;
+});
+
+document.querySelector("#record-lede").textContent =
+  `Ratified treaties peaked in ${summary.peak_treaty_year}, with ${summary.peak_treaty_count}. Cessions were more concentrated. The five largest years (${summary.top_five_years.join(", ")}) account for ${percent(summary.top_five_acres / summary.total_acres)} of every acre Royce mapped, and ${summary.top_year} alone for ${percent(summary.top_year_acres / summary.total_acres)}. Army engagements peaked in ${summary.peak_engagement_year}, with ${summary.peak_engagement_count}, after treaty-making ended. Select a year to list its treaties.`;
+document.querySelector("#record-note").textContent =
+  `Sources: Spirling (2012); Royce (1899), U.S. Forest Service polygons; Heitman (1903). Each tract is counted once, at its first cession; Royce’s schedule ends in ${summary.last_cession_year}. Heitman records no engagements with Native opponents from 1862 to 1864, when volunteer regiments did most of the fighting in the West.`;
+
+// Drawing helpers ####
+
+const svgNamespace = "http://www.w3.org/2000/svg";
+function draw(parent, tag, attributes = {}, text) {
+  const node = parent.appendChild(document.createElementNS(svgNamespace, tag));
+  for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, value);
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+const colors = Object.fromEntries(["brick","salmon","blush","gray","page","ink"].map(name =>
+  [name, getComputedStyle(document.documentElement).getPropertyValue("--" + name).trim()]));
+
+const tooltip = document.querySelector("#tooltip");
+function showTooltip(event, title, lines) {
+  tooltip.replaceChildren();
+  tooltip.appendChild(document.createElement("b")).textContent = title;
+  lines.filter(Boolean).forEach(line => tooltip.appendChild(document.createElement("span")).textContent = line);
+  tooltip.hidden = false;
+  const box = tooltip.getBoundingClientRect();
+  const left = Math.min(event.clientX + 14, window.innerWidth - box.width - 8);
+  const top = event.clientY + 18 + box.height > window.innerHeight ? event.clientY - box.height - 12 : event.clientY + 18;
+  tooltip.style.left = Math.max(8, left) + "px";
+  tooltip.style.top = Math.max(8, top) + "px";
+}
+const hideTooltip = () => { tooltip.hidden = true; };
+
+function yAxis(svg, x, scale, ticks, minorStep, format = value => value) {
+  draw(svg, "line", { class:"axis-line", x1:x, x2:x, y1:scale(ticks[ticks.length - 1]), y2:scale(0) });
+  for (let value = 0; value <= ticks[ticks.length - 1]; value += minorStep)
+    draw(svg, "line", { class:"axis-line", x1:x - (ticks.includes(value) ? 5 : 2.5), x2:x, y1:scale(value), y2:scale(value) });
+  ticks.forEach(value => draw(svg, "text", { x:x - 8, y:scale(value) + 4, "text-anchor":"end" }, format(value)));
+}
+function xAxis(svg, scale, y, from, to, labelled) {
+  draw(svg, "line", { class:"axis-line", x1:scale(from - .5), x2:scale(to + .5), y1:y, y2:y });
+  for (let year = Math.ceil(from / 5) * 5; year <= to; year += 5) {
+    const major = year % 20 === 0;
+    draw(svg, "line", { class:"axis-line", x1:scale(year), x2:scale(year), y1:y, y2:y + (major ? 5 : 2.5) });
+    if (major && labelled) draw(svg, "text", { x:scale(year), y:y + 18, "text-anchor":"middle" }, year);
+  }
+}
+function legend(svg, xRight, y, items) {
+  let cursor = xRight;
+  [...items].reverse().forEach(([color, label]) => {
+    const text = draw(svg, "text", { x:cursor, y, "text-anchor":"end" }, label);
+    cursor -= text.getComputedTextLength() + 6;
+    draw(svg, "rect", { x:cursor - 9, y:y - 8.5, width:9, height:9, fill:color });
+    cursor -= 9 + 16;
+  });
+}
+
+// Figure 1: treaties, land and engagements on one time axis ####
+
+const record = document.querySelector("#record");
+const recordWidth = 1060, plotLeft = 44, plotRight = 1052;
+const firstYear = annual[0].year, lastYear = annual[annual.length - 1].year;
+const recordX = year => plotLeft + (year - firstYear + .5) / (lastYear - firstYear + 1) * (plotRight - plotLeft);
+const step = recordX(firstYear + 1) - recordX(firstYear);
+const barWidth = step * .7;
+const panels = [
+  { top:128, bottom:248, title:"Treaties and agreements signed", ticks:[0,10,20,30], minor:5,
+    series:[["ratified", colors.brick, "Ratified treaty"], ["unratified", colors.salmon, "Signed, never ratified"], ["agreement", colors.gray, "Agreement after 1871"]],
+    value:(row, key) => row[key] },
+  { top:298, bottom:418, title:"Land ceded, millions of acres", ticks:[0,50,100,150,200,250], minor:25,
+    series:[["treaty_acres", colors.brick, "Under a ratified treaty"], ["other_acres", colors.gray, "Without one"]],
+    value:(row, key) => row[key] / 1e6 },
+  { top:472, bottom:572, title:"Army engagements with Native opponents", ticks:[0,50,100,150], minor:25,
+    series:[["engagements", colors.ink, ""]],
+    value:(row, key) => row[key] }
+];
+record.setAttribute("viewBox", `0 0 ${recordWidth} 598`);
+
+const eraNames = { northwest:"Conquest settlements", removal:"Removal", west:"The West", after:"After treaties" };
+eras.forEach(era => draw(record, "text", { class:"era-label", x:(recordX(era.start - .5) + recordX(era.end + .5)) / 2, y:12, "text-anchor":"middle" },
+  `${eraNames[era.key]}, ${era.start} to ${era.end}`));
+
+const hoverBand = draw(record, "rect", { class:"band", y:panels[0].top - 4, height:panels[2].bottom - panels[0].top + 4, width:step, visibility:"hidden" });
+const pinnedBand = draw(record, "rect", { class:"band pinned", y:panels[0].top - 4, height:panels[2].bottom - panels[0].top + 4, width:step, visibility:"hidden" });
+
+panels.forEach((panel, index) => {
+  const top = panel.ticks[panel.ticks.length - 1];
+  const scale = value => panel.bottom - value / top * (panel.bottom - panel.top);
+  draw(record, "text", { class:"panel-title", x:plotLeft - 36, y:panel.top - 20 }, panel.title);
+  if (panel.series.length > 1) legend(record, plotRight, panel.top - 20, panel.series.map(([, color, label]) => [color, label]));
+  annual.forEach(row => {
+    let base = 0;
+    panel.series.forEach(([key, color]) => {
+      const value = panel.value(row, key);
+      if (!value) return;
+      draw(record, "rect", { x:recordX(row.year) - barWidth / 2, width:barWidth, y:scale(base + value), height:scale(base) - scale(base + value), fill:color });
+      base += value;
+    });
+  });
+  yAxis(record, plotLeft - 4, scale, panel.ticks, panel.minor);
+  xAxis(record, recordX, panel.bottom, firstYear, lastYear, index === panels.length - 1);
+});
+
+const tallyOf = row => [
+  [row.ratified, "ratified treaty", "ratified treaties"],
+  [row.unratified, "never ratified", "never ratified"],
+  [row.agreement, "agreement", "agreements"]
+].filter(([count]) => count).map(([count, one, many]) => plural(count, one, many));
+const selection = document.querySelector("#selection");
+function pinYear(row) {
+  pinnedBand.setAttribute("x", recordX(row.year) - step / 2);
+  pinnedBand.setAttribute("visibility", "visible");
+  selection.replaceChildren();
+  const head = selection.appendChild(document.createElement("div"));
+  head.appendChild(document.createElement("h3")).textContent = row.year;
+  const acres = row.treaty_acres + row.other_acres;
+  [tallyOf(row).join(", ") || "No treaties signed",
+   acres ? acresText(acres) + " ceded" + (row.other_acres ? `, ${acresText(row.other_acres)} of it without a ratified treaty` : "") : "No land cessions dated to this year",
+   plural(row.engagements, "Army engagement", "Army engagements")
+  ].forEach(line => { const tally = head.appendChild(document.createElement("p")); tally.className = "tally"; tally.textContent = line; });
+  const list = selection.appendChild(document.createElement("ol"));
+  treaties.filter(treaty => treaty.year === row.year).forEach(treaty => {
+    const item = list.appendChild(document.createElement("li"));
+    item.append(treatyLine(treaty));
+    const meta = item.appendChild(document.createElement("small"));
+    meta.append(dateOf(treaty.date) + ". ");
+    const status = meta.appendChild(document.createElement("span"));
+    status.className = "status" + (treaty.status === "ratified" ? "" : " outside");
+    status.textContent = statusLabel[treaty.status];
+    const detail = landAndPayment(treaty);
+    if (detail) meta.append(". " + detail.charAt(0).toUpperCase() + detail.slice(1) + (treaty.sale_proceeds ? ", paid in part from the land’s sale" : "") + ".");
+  });
+}
+
+const hits = annual.map((row, index) => {
+  const hit = draw(record, "rect", { class:"hit", x:recordX(row.year) - step / 2, width:step, y:panels[0].top - 4, height:panels[2].bottom - panels[0].top + 4,
+    role:"button", tabindex:row.year === summary.last_ratified_year ? 0 : -1,
+    "aria-label":`${row.year}: ${tallyOf(row).join(", ") || "no treaties"}; ${acresText(row.treaty_acres + row.other_acres)} ceded; ${plural(row.engagements, "Army engagement", "Army engagements")}` });
+  const describe = event => {
+    hoverBand.setAttribute("x", recordX(row.year) - step / 2);
+    hoverBand.setAttribute("visibility", "visible");
+    const acres = row.treaty_acres + row.other_acres;
+    if (event) showTooltip(event, row.year, [tallyOf(row).join(", ") || "No treaties signed", acres ? acresText(acres) + " ceded" : "No land ceded", plural(row.engagements, "Army engagement", "Army engagements")]);
+  };
+  hit.addEventListener("pointermove", describe);
+  hit.addEventListener("pointerleave", () => { hoverBand.setAttribute("visibility", "hidden"); hideTooltip(); });
+  hit.addEventListener("focus", () => describe());
+  hit.addEventListener("blur", () => hoverBand.setAttribute("visibility", "hidden"));
+  hit.addEventListener("click", () => pinYear(row));
+  hit.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") { event.preventDefault(); pinYear(row); }
+    const next = hits[index + (event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0)];
+    if (next && next !== hit) { event.preventDefault(); hit.setAttribute("tabindex", -1); next.setAttribute("tabindex", 0); next.focus(); }
+  });
+  return hit;
+});
+
+const fractionalYear = iso => +iso.slice(0, 4) + (new Date(iso) - new Date(iso.slice(0, 4) + "-01-01")) / 31536e6 - .5;
+chronology.forEach(event => {
+  const dot = draw(record, "circle", { class:"event-dot " + (event.statute ? "statute" : "treaty"), cx:recordX(fractionalYear(event.date)), cy:36, r:3.6, role:"button", tabindex:0,
+    "aria-label":`${event.title}, ${dateOf(event.date)}` });
+  dot.addEventListener("pointermove", pointer => showTooltip(pointer, event.title, [dateOf(event.date), event.treaty ? landAndPayment(event.treaty) : "Act of Congress"]));
+  dot.addEventListener("pointerleave", hideTooltip);
+  const open = () => {
+    const entry = document.getElementById(event.key);
+    entry.querySelector("details").open = true;
+    entry.scrollIntoView({ behavior:"smooth", block:"center" });
+    entry.querySelector("summary").focus({ preventScroll:true });
+  };
+  dot.addEventListener("click", open);
+  dot.addEventListener("keydown", key => { if (key.key === "Enter" || key.key === " ") { key.preventDefault(); open(); } });
+});
+legend(record, plotRight, 66, [[colors.brick, "Treaty in the chronology below"], [colors.page, "Statute"]]);
+record.querySelectorAll(`rect[fill="${colors.page}"]`).forEach(swatch => { swatch.setAttribute("stroke", colors.brick); swatch.setAttribute("stroke-width", .7); });
+pinYear(annual.find(row => row.year === summary.last_ratified_year));
+
+// Figure 2: stated payment per acre ####
+
+const priced = treaties.filter(treaty => treaty.price !== null).sort((a, b) => b.acres - a.acres);
+const aboveMinimum = priced.filter(treaty => treaty.price >= 1.25 && treaty.status === "ratified");
+document.querySelector("#price-heading").textContent =
+  `${summary.under_ten_cents} of ${summary.priced} ratified treaties stated less than ten cents an acre. ${aboveMinimum.length === 1 ? "One" : aboveMinimum.length} stated more than the $1.25 the United States charged settlers.`;
+document.querySelector("#price-lede").textContent =
+  `Across the ${summary.priced} ratified treaties with mapped land and audited payments, the United States stated ${dollarsText(summary.priced_payment)} for ${acresText(summary.priced_acres)}, or ${centsText(summary.aggregate_price)} an acre. ${summary.no_payment} of them stated no payment at all. From 1820 the federal minimum price for the same land at public sale was $1.25 an acre, about ${Math.round(1.25 / summary.aggregate_price)} times the aggregate treaty price. The best-paid period was removal, at a median of ${centsText(removal.median_price)}; the largest cessions, in the West after 1850, went for a median of ${centsText(west.median_price)}. The gray circles are ${summary.unratified_priced} treaties that were signed and never ratified; ${summary.unratified_priced_no_payment} of them stated no money at all.`;
+document.querySelector("#price-note").textContent =
+  `Sources: Spirling (2012) treaty texts, payments audited by hand; Royce (1899). Each circle is a treaty with at least ${whole.format(summary.minimum_priced_acres)} acres first ceded; area is proportional to acreage. Payments are nominal sums as written: lump sums plus annuities over their stated terms, excluding goods, services and payments per person.`;
+
+const price = document.querySelector("#price");
+price.setAttribute("viewBox", `0 0 ${recordWidth} 430`);
+const priceFirst = 1784, priceLast = 1868;
+const priceX = year => plotLeft + 16 + (year - priceFirst) / (priceLast - priceFirst) * (plotRight - plotLeft - 40);
+const priceTop = 24, priceBottom = 330, zeroRow = 378;
+const exponents = [-4, -3, -2, -1, 0, 1];
+const priceY = value => priceBottom - (Math.log10(value) - exponents[0]) / (exponents[exponents.length - 1] - exponents[0]) * (priceBottom - priceTop);
+const tickLabels = ["0.01¢", "0.1¢", "1¢", "10¢", "$1", "$10"];
+draw(price, "line", { class:"axis-line", x1:plotLeft - 4, x2:plotLeft - 4, y1:priceTop, y2:priceBottom });
+exponents.forEach((exponent, index) => {
+  draw(price, "line", { class:"axis-line", x1:plotLeft - 9, x2:plotLeft - 4, y1:priceY(10 ** exponent), y2:priceY(10 ** exponent) });
+  draw(price, "text", { x:plotLeft - 12, y:priceY(10 ** exponent) + 4, "text-anchor":"end" }, tickLabels[index]);
+  if (index < exponents.length - 1) for (let multiple = 2; multiple <= 9; multiple++)
+    draw(price, "line", { class:"axis-line", x1:plotLeft - 6.5, x2:plotLeft - 4, y1:priceY(multiple * 10 ** exponent), y2:priceY(multiple * 10 ** exponent) });
+});
+draw(price, "text", { x:plotLeft - 12, y:zeroRow + 4, "text-anchor":"end" }, "None");
+draw(price, "line", { class:"axis-line", x1:plotLeft - 4, x2:priceX(priceLast) + 24, y1:zeroRow + 26, y2:zeroRow + 26 });
+for (let year = 1785; year <= priceLast; year += 5) {
+  const major = year % 10 === 0;
+  draw(price, "line", { class:"axis-line", x1:priceX(year), x2:priceX(year), y1:zeroRow + 26, y2:zeroRow + 26 + (major ? 5 : 2.5) });
+  if (major) draw(price, "text", { x:priceX(year), y:zeroRow + 44, "text-anchor":"middle" }, year);
+}
+draw(price, "text", { class:"panel-title", x:plotLeft - 36, y:10 }, "Dollars per acre, log scale");
+legend(price, plotRight, 10, [[colors.salmon, "Ratified treaty"], [colors.gray, "Signed, never ratified"]]);
+
+const labelled = { V0256:["Fort Laramie, 1851", 1], V0194:["New Echota, 1835", 1], V0049:["Osage at Fort Clark, 1808", 0], V0321:["Ruby Valley, 1863", -1] };
+if (aboveMinimum.length === 1) labelled[aboveMinimum[0].id] = [`${aboveMinimum[0].nations[0]}, ${aboveMinimum[0].year}`, -1];
+priced.forEach(treaty => {
+  const radius = Math.max(2.2, Math.sqrt(treaty.acres / 1e6) * 2.1);
+  const cx = priceX(fractionalYear(treaty.date) + .5);
+  const cy = treaty.payment ? priceY(treaty.price) : zeroRow;
+  const dot = draw(price, "circle", { class:"price-dot", cx, cy, r:radius,
+    fill:treaty.status === "ratified" ? colors.salmon : colors.gray, "fill-opacity":.55,
+    stroke:treaty.status === "ratified" ? colors.brick : "#6f6f6f" });
+  dot.addEventListener("pointermove", event => showTooltip(event, treatyLine(treaty), [dateOf(treaty.date) + ". " + statusLabel[treaty.status], landAndPayment(treaty), treaty.sale_proceeds ? "Paid in part from the proceeds of the land’s sale" : null]));
+  dot.addEventListener("pointerleave", hideTooltip);
+  if (labelled[treaty.id]) {
+    const [text, side] = labelled[treaty.id];
+    if (side === 0) draw(price, "text", { class:"mark-label", x:cx, y:cy + radius + 13, "text-anchor":"middle" }, text);
+    else draw(price, "text", { class:"mark-label", x:cx + side * (radius + 5), y:cy + 4, "text-anchor":side > 0 ? "start" : "end" }, text);
+  }
+});
+
+// Periods and chronology ####
+
+const eraText = {
+  northwest: {
+    title:"Conquest settlements east of the Mississippi",
+    paragraphs:() => {
+      const osage = treatyById.get("V0049"), jackson = treatyById.get("V0055");
+      return [
+        `The first treaties followed wars. Fort Stanwix dictated terms to the Six Nations after the Revolution, Greenville followed Fallen Timbers, and Fort Jackson took ${acresText(jackson.acres)} from the Creek after Horseshoe Bend with no payment stated.`,
+        `${northwest.ratified} treaties were ratified in these ${northwest.end - northwest.start + 1} years at the lowest prices in the record. All ${northwest.priced} with mapped land and audited payments stated less than ten cents an acre; the median was ${centsText(northwest.median_price)}. The Osage treaty at Fort Clark in ${osage.year} carries ${acresText(osage.acres)} for a stated ${dollarsText(osage.payment)}.`
+      ];
+    }
+  },
+  removal: {
+    title:"Removal",
+    paragraphs:() => {
+      const portage = treaties.filter(treaty => treaty.year === 1815 && treaty.place.includes("Portage des Sioux")).length;
+      const thirties = annual.filter(row => row.year >= 1830 && row.year <= 1839).reduce((sum, row) => sum + row.ratified, 0);
+      const echota = treatyById.get(summary.largest_payment);
+      return [
+        `More than half of all ratified treaties, ${removal.ratified} of ${summary.ratified}, were signed in these ${removal.end - removal.start + 1} years. The period opened with ${portage} treaties at Portage des Sioux after the War of 1812, reached the busiest year of the record in ${summary.peak_treaty_year}, and produced ${thirties} ratified treaties in the decade that began with the Indian Removal Act.`,
+        `These were the best-paid cessions, at a median of ${centsText(removal.median_price)} an acre. New Echota stated ${dollarsText(echota.payment)} for the Cherokee homeland, the largest sum in the audited record. Every acre Royce dates to this period passed under a ratified treaty.`
+      ];
+    }
+  },
+  west: {
+    title:"The West",
+    paragraphs:() => {
+      const laramie = treatyById.get("V0256");
+      return [
+        `${percent(west.acres / summary.total_acres)} of all the land Royce mapped, ${acresText(west.acres)}, changed hands between ${west.start} and ${west.end}. The Fort Laramie treaty of ${laramie.year} alone carries ${acresText(laramie.acres)} for a stated ${dollarsText(laramie.payment)}, or ${centsText(laramie.price)} an acre. The median price fell back to ${centsText(west.median_price)}.`,
+        `Of ${west.ratified + west.unratified} treaties signed, ${west.unratified} were never ratified, among them ${summary.california_unratified} signed in California in 1851 and 1852. Royce still dates ${acresText(summary.california_other_acres)} of cessions to those two years without a ratified treaty. ${west.washington} of the ${west.ratified} ratified treaties, ${percent(west.washington / west.ratified)}, were signed in Washington, against ${northwest.washington} of ${northwest.ratified} before 1815.`
+      ];
+    }
+  },
+  after: {
+    title:"After treaties",
+    paragraphs:() => {
+      const lastTreaties = annual.find(row => row.year === summary.last_ratified_year).ratified;
+      const largest = annual.filter(row => row.year > 1868).sort((a, b) => b.other_acres - a.other_acres)[0];
+      return [
+        `The ${lastTreaties} treaties ratified from ${summary.last_ratified_year} were the last. In 1871 a rider to the Indian appropriations act ended treaty-making, and ${after.agreements} agreements ratified by both houses of Congress took its place. Cessions continued by agreement, statute and executive order: ${acresText(after.acres)}, ${percent(after.acres / summary.total_acres)} of the total, including ${acresText(largest.other_acres)} that Royce dates to ${largest.year}, most of it Apache land in New Mexico and Texas.`,
+        `${whole.format(after.engagements)} of the Army’s ${whole.format(summary.engagements)} recorded engagements with Native opponents came after ${summary.last_ratified_year}, and ${percent(summary.engagements_1866_1880 / summary.engagements)} fell between 1866 and 1880. The Black Hills Act, the Dawes Act and the Sioux Act then reduced by statute the reservations the treaties had set apart.`
+      ];
+    }
+  }
+};
+
+const eraContainer = document.querySelector("#eras");
+eras.forEach(era => {
+  const block = eraContainer.appendChild(document.createElement("article"));
+  block.className = "era";
+  const side = block.appendChild(document.createElement("div"));
+  const years = side.appendChild(document.createElement("p"));
+  years.className = "era-years";
+  years.textContent = `${era.start}–${era.end}`;
+  const facts = side.appendChild(document.createElement("dl"));
+  [
+    [era.ratified ? "Treaties ratified" : "Agreements ratified", whole.format(era.ratified || era.agreements)],
+    ["Land ceded", `${millions(era.acres)} acres, ${percent(era.acres / summary.total_acres)} of the total`],
+    era.priced ? ["Median stated price", centsText(era.median_price) + " an acre"] : ["Land under a ratified treaty", "None"],
+    ["Army engagements", whole.format(era.engagements)]
+  ].forEach(([term, value]) => {
+    const group = facts.appendChild(document.createElement("div"));
+    group.appendChild(document.createElement("dt")).textContent = term;
+    group.appendChild(document.createElement("dd")).textContent = value;
+  });
+  const body = block.appendChild(document.createElement("div"));
+  body.className = "era-body";
+  body.appendChild(document.createElement("h3")).textContent = eraText[era.key].title;
+  eraText[era.key].paragraphs().forEach(text => body.appendChild(document.createElement("p")).textContent = text);
+  const list = body.appendChild(document.createElement("ul"));
+  list.className = "events";
+  chronology.filter(event => +event.date.slice(0, 4) >= era.start && +event.date.slice(0, 4) <= era.end).forEach(event => {
+    const item = list.appendChild(document.createElement("li"));
+    item.id = event.key;
+    if (event.statute) item.className = "statute";
+    const time = item.appendChild(document.createElement("time"));
+    time.dateTime = event.date;
+    time.textContent = event.date.slice(0, 4);
+    const details = item.appendChild(document.createElement("details"));
+    details.appendChild(document.createElement("summary")).textContent = event.title;
+    details.appendChild(document.createElement("p")).textContent = dateOf(event.date) + ". " + event.description;
+    if (event.treaty) {
+      const recordLine = landAndPayment(event.treaty);
+      details.appendChild(document.createElement("p")).textContent = "In the record: " + recordLine + ".";
+    }
+    const source = event.source ?? ["Royce’s schedule", "https://www.loc.gov/item/13023487/"];
+    const link = details.appendChild(document.createElement("p")).appendChild(document.createElement("a"));
+    link.href = source[1];
+    link.textContent = source[0];
+  });
+});
+</script>
+</body>
+</html>
