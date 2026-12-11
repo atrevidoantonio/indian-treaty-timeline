@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A Timeline of the Indian Problem</title>
-<meta name="description" content="U.S. treaties with Native nations, the land they carried, the prices they stated and the wars that outlasted them, 1784 to 1911">
+<title>A Timeline of the “Indian Problem”</title>
+<meta name="description" content="U.S. treaties with Native nations, the land they carried, the prices they stated and the wars that outlasted them, 1778 to 1911">
 <link rel="canonical" href="https://atrevidoantonio.github.io/indian-treaty-timeline/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="A Timeline of the Indian Problem">
-<meta property="og:description" content="“With wild men, as with wild beasts, the question whether to fight, coax, or run, is a question merely of what is easiest or safest.” Francis A. Walker, The Indian Question, 1874. U.S. treaties with Native nations, the land they carried, the prices they stated and the wars that outlasted them, 1784 to 1911">
+<meta property="og:title" content="A Timeline of the “Indian Problem”">
+<meta property="og:description" content="“With wild men, as with wild beasts, the question whether to fight, coax, or run, is a question merely of what is easiest or safest.” Francis A. Walker, The Indian Question, 1874. U.S. treaties with Native nations, the land they carried, the prices they stated and the wars that outlasted them, 1778 to 1911">
 <meta property="og:url" content="https://atrevidoantonio.github.io/indian-treaty-timeline/">
 <meta property="og:image" content="https://atrevidoantonio.github.io/indian-treaty-timeline/og.png">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1260">
-<meta property="og:image:alt" content="Charts of treaties signed, land ceded and Army engagements with Native opponents by year, 1784 to 1911, beside Francis A. Walker’s 1874 remark">
+<meta property="og:image:alt" content="Charts of treaties signed, land ceded and Army engagements with Native opponents by year, 1778 to 1911, beside Francis A. Walker’s 1874 remark">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -82,6 +82,11 @@
   .era-body { max-width:43em; }
   .era-body p { margin-top:10px; }
   .events { margin:22px 0 0; padding:0; list-style:none; }
+  .era-map { margin:22px 0 4px; }
+  .era-map svg { min-width:0; height:auto; }
+  .era-map-legend { display:flex; flex-wrap:wrap; gap:4px 16px; margin-top:8px; padding:0; list-style:none; font-size:12.5px; color:var(--secondary); }
+  .era-map-legend li { display:flex; align-items:center; gap:6px; }
+  .era-map-legend i { width:11px; height:11px; display:block; }
   .events li { display:grid; grid-template-columns:52px minmax(0,1fr); padding:5px 0; }
   .events time { font:400 16px/26px var(--serif); color:var(--secondary); font-variant-numeric:lining-nums tabular-nums; }
   .events summary { cursor:pointer; list-style:none; font:400 18px/26px var(--serif); display:inline-block; }
@@ -107,11 +112,21 @@
     .era dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:20px; }
   }
 </style>
+<style>
+.archive-bar{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:10px 48px;font:400 12.5px/1.4 Roboto,system-ui,sans-serif;position:relative;z-index:20}
+.archive-bar a.archive-bar-link{color:var(--ink2,var(--secondary,#5a5a5a));text-decoration:none}
+.archive-bar a.archive-bar-link:hover{color:var(--ink,#2d2d2d);text-decoration:underline;text-underline-offset:3px}
+.archive-bar .archive-bar-home{font-family:Spectral,Georgia,serif;font-size:14px}
+@media (max-width:720px){.archive-bar{padding:10px 20px}}
+@media print{.archive-bar{display:none}}
+.archive-bar{max-width:1140px;margin:0 auto;padding:10px clamp(18px,4vw,40px)}
+</style>
 </head>
 <body>
+<div class="archive-bar" role="navigation" aria-label="Archive"><a class="archive-bar-link archive-bar-home" href="https://atrevidoantonio.github.io/">&larr; Historical Political Economy Archive</a><a class="archive-bar-link" href="https://adefuncteconomist.substack.com/">A Defunct Economist</a></div>
 <main>
 <header>
-  <h1>A Timeline of the Indian Problem</h1>
+  <h1>A Timeline of the “Indian Problem”</h1>
   <p class="standfirst">To the officials who made American Indian policy, the existence of Indigenous nations on land the United States meant to claim was as much a policy issue as it was a social one.</p>
   <p class="intro">Throughout many speeches and writings, what to do about Native peoples came to be known as the “Indian problem,” and every proposed solution to this problem, in some way or another, sought the removal or destruction of Native peoples. Native peoples were “wild,” “barbaric,” “primitive,” and the land was wasted in their possession. In an influential essay published in the <cite>North American Review</cite>, Lewis Cass, who would later become Andrew Jackson’s Secretary of War, argued in 1830 that Native land in Native hands was “doomed to perpetual unproductiveness.”</p>
   <p class="intro">In this milieu, the United States drove the southeastern nations westward by military force in the 1830s. After 1850 it was making war to confine the nations of the Plains and the Southwest to reservations. From 1887 it broke the reservations into allotments and sold the rest, and it took children into boarding schools designed to erase their languages and religions.</p>
@@ -124,7 +139,7 @@
 <section aria-labelledby="record-heading">
   <h2 id="record-heading">Most land changed hands in a few years, and most Army engagements came after treaty-making ended</h2>
   <p class="lede" id="record-lede"></p>
-  <p class="figure-title" id="record-title">Treaties signed, land ceded and Army engagements with Native opponents, by year, 1784 to 1911</p>
+  <p class="figure-title" id="record-title">Treaties signed, land ceded and Army engagements with Native opponents, by year, 1778 to 1911</p>
   <div class="scroll"><svg id="record" role="group" aria-labelledby="record-title"></svg></div>
   <p class="note" id="record-note"></p>
   <div class="selection" id="selection" aria-live="polite"></div>
@@ -155,11 +170,15 @@
 </main>
 <div id="tooltip" hidden></div>
 
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script src="data/cession_map.js"></script>
 <script>
 const timeline = /*TIMELINE_DATA*/null;
 const { treaties, annual, eras, summary } = timeline;
 
 const chronology = [
+  { id:"U0000", title:"Treaty of Fort Pitt", description:"The first U.S. treaty with a Native nation, a wartime alliance with the Delaware. Article VI held out a Delaware-led state with representation in Congress. The Continental Congress never ratified it." },
   { id:"V0001", title:"Treaty of Fort Stanwix", description:"The United States dictated terms to the Six Nations at Fort Stanwix after the Revolution." },
   { id:"V0015", title:"Treaty of Greenville", description:"Twelve Native nations signed at Greenville a year after Fallen Timbers." },
   { id:"V0055", title:"Treaty of Fort Jackson", description:"The treaty imposed a land cession on the Muscogee (Creek) Nation after Horseshoe Bend." },
@@ -170,13 +189,16 @@ const chronology = [
   { id:"V0238", title:"Treaty of La Pointe", description:"Lake Superior and Mississippi Chippewa ceded lands in the upper Great Lakes region." },
   { date:"1851-02-27", title:"Indian Appropriations Act", description:"Funded the Indian Department and appropriated money to fulfill treaty obligations.", source:["9 Stat. 574","https://www.govinfo.gov/content/pkg/STATUTE-9/pdf/STATUTE-9-Pg574-2.pdf"] },
   { id:"V0256", title:"Treaty of Fort Laramie", description:"The treaty recognized territories of several Plains nations." },
+  { date:"1862-07-01", title:"Pacific Railway Act", description:"Chartered the Union Pacific, granted it a right of way and alternate sections of public land, and committed the United States to extinguish Indian title along the route as rapidly as possible.", source:["12 Stat. 489","https://www.archives.gov/milestone-documents/pacific-railway-act"] },
   { id:"V0365", title:"Treaty of Fort Laramie", description:"The treaty set apart the Great Sioux Reservation." },
   { date:"1871-03-03", title:"Indian Appropriations Act", description:"Ended federal treaty-making with Native nations and preserved existing treaty obligations.", source:["16 Stat. 544","https://www.govinfo.gov/app/details/STATUTE-16/STATUTE-16-Pg544"] },
   { date:"1877-02-28", title:"Black Hills Act", description:"Congress ratified the agreement under which the United States took the Black Hills from the Great Sioux Reservation.", source:["19 Stat. 254","https://www.govinfo.gov/content/pkg/STATUTE-19/pdf/STATUTE-19-Pg254.pdf"] },
   { date:"1887-02-08", title:"Dawes Act", description:"Authorized the division of reservation lands into individual allotments and provided for federal purchase of unallotted lands.", source:["24 Stat. 388","https://www.govinfo.gov/app/details/STATUTE-24/STATUTE-24-Pg388"] },
-  { date:"1889-03-02", title:"Sioux Act", description:"Divided the Great Sioux Reservation into separate reservations and provided for relinquishment of Sioux title to the remaining land.", source:["25 Stat. 888","https://www.govinfo.gov/content/pkg/STATUTE-25/pdf/STATUTE-25-Pg888.pdf"] }
+  { date:"1889-03-02", title:"Sioux Act", description:"Divided the Great Sioux Reservation into separate reservations and provided for relinquishment of Sioux title to the remaining land.", source:["25 Stat. 888","https://www.govinfo.gov/content/pkg/STATUTE-25/pdf/STATUTE-25-Pg888.pdf"] },
+  { date:"1903-01-05", title:"Lone Wolf v. Hitchcock", description:"The Supreme Court held that Congress could abrogate an Indian treaty on its own authority and that its handling of tribal land was a political question the courts could not review.", source:["187 U.S. 553","https://supreme.justia.com/cases/federal/us/187/553/"] }
 ];
 const treatySources = {
+  U0000:["National Archives treaty record","https://docsteach.org/documents/document/treaty-delawares"],
   V0001:["National Archives treaty record","https://catalog.archives.gov/id/183304376"],
   V0015:["National Archives treaty record","https://catalog.archives.gov/id/170281462"],
   V0055:["National Archives treaty record","https://catalog.archives.gov/id/183393123"],
@@ -568,6 +590,29 @@ eras.forEach(era => {
     link.href = source[1];
     link.textContent = source[0];
   });
+});
+const cessionMap = window.CESSION_MAP;
+const mapColors = { land:"#ecebe7", indigenous:"#a87a1e" };
+const mapLand = topojson.feature(cessionMap.land, cessionMap.land.objects.land);
+const remainingLand = topojson.feature(cessionMap.remaining, cessionMap.remaining.objects.remaining).features;
+const mapWidth = 760, mapHeight = 470;
+const mapProjection = d3.geoAlbersUsa().fitExtent([[4, 4], [mapWidth - 4, mapHeight - 4]], mapLand);
+const mapPath = d3.geoPath(mapProjection);
+
+document.querySelectorAll(".era").forEach((block, index) => {
+  const era = eras[index];
+  const remaining = remainingLand.find(feature => feature.properties.end === era.end);
+  const figure = document.createElement("figure");
+  figure.className = "era-map";
+  block.querySelector(".era-body").insertBefore(figure, block.querySelector(".events"));
+  const svg = draw(figure, "svg", { viewBox:`0 0 ${mapWidth} ${mapHeight}`, role:"img", "aria-label":`Indigenous land in ${era.end}` });
+  draw(svg, "path", { d:mapPath(mapLand), fill:mapColors.land });
+  draw(svg, "path", { d:mapPath(remaining), fill:mapColors.indigenous });
+  const legendList = figure.appendChild(document.createElement("ul"));
+  legendList.className = "era-map-legend";
+  const item = legendList.appendChild(document.createElement("li"));
+  item.appendChild(document.createElement("i")).style.background = mapColors.indigenous;
+  item.appendChild(document.createTextNode(`Indigenous land, ${era.end}`));
 });
 </script>
 </body>

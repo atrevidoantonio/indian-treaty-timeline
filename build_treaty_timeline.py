@@ -15,10 +15,10 @@ treaty_index_path = project_directory / "treaties" / "data" / "treaties.js"
 cession_path = project_directory / "data" / "cessions" / "cessions_first_acres.csv"
 engagement_path = project_directory / "data" / "heitman" / "heitman_engagements_1790_1902.csv"
 
-first_year, last_year = 1784, 1911
+first_year, last_year = 1778, 1911
 minimum_priced_acres = 10_000
 eras = [
-    {"key": "northwest", "start": 1784, "end": 1814},
+    {"key": "northwest", "start": 1778, "end": 1814},
     {"key": "removal", "start": 1815, "end": 1849},
     {"key": "west", "start": 1850, "end": 1868},
     {"key": "after", "start": 1869, "end": 1911},
@@ -49,6 +49,21 @@ for record in treaty_index:
         "sale_proceeds": record.get("pk") == "P",
         "price": payment / first_acres if priced else None,
     })
+# Spirling's corpus begins in 1784. The Treaty of Fort Pitt with the Delaware (7 Stat. 13), the first
+# U.S. treaty with a Native nation, is added here; the National Archives records it as never ratified.
+treaties.insert(0, {
+    "id": "U0000",
+    "date": "1778-09-17",
+    "year": 1778,
+    "status": "unratified",
+    "nations": ["Delaware"],
+    "place": "Fort Pitt",
+    "state": "PA",
+    "acres": 0,
+    "payment": None,
+    "sale_proceeds": False,
+    "price": None,
+})
 assert len({treaty["id"] for treaty in treaties}) == len(treaties)
 
 # Royce first cessions and Army engagements ####

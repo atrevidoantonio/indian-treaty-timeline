@@ -29,7 +29,7 @@ svg{position:absolute;left:0;top:0;font-family:Roboto,sans-serif}
 <div class="attribution">Francis A. Walker, former Commissioner of Indian Affairs, <i>The Indian Question</i>, 1874</div>
 <p class="fact">The median ratified treaty paid <b>1.8 cents</b> an acre. Public land sold for no less than $1.25.</p>
 <div class="source">Median stated payment across 134 ratified treaties, 1784 to 1868</div>
-<h1>A Timeline of the Indian Problem</h1></div>
+<h1>A Timeline of the “Indian Problem”</h1></div>
 <div class="author">AUTHOR<span>PROFILE</span></div>
 <script>
 const annual = DATA
