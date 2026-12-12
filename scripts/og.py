@@ -17,7 +17,7 @@ blockquote{margin:0;max-width:800px;text-wrap:balance;font:400 40px/1.42 Spectra
 .attribution{margin-top:22px;max-width:700px;font:400 27px/1.38 Roboto,sans-serif;color:#8a8a8a}
 .fact{margin:60px 0 0;max-width:800px;font:400 62px/1.17 Spectral,Georgia,serif;letter-spacing:-.008em;text-wrap:balance}
 .fact b{font-weight:400;color:#a8432f}
-.source{margin-top:22px;font:400 27px/1.38 Roboto,sans-serif;color:#8a8a8a}
+.source{margin-top:22px;max-width:800px;font:400 27px/1.38 Roboto,sans-serif;color:#8a8a8a}
 h1{margin:52px 0 0;font:400 38px/1.25 Spectral,Georgia,serif}
 .author{position:absolute;left:128px;bottom:82px;font:italic 400 34px/1.2 Spectral,Georgia,serif;color:#5a5a5a}
 .author span{margin-left:28px;font:400 27px/1 Roboto,sans-serif;font-style:normal;color:#a3a3a3}
@@ -27,8 +27,8 @@ svg{position:absolute;left:0;top:0;font-family:Roboto,sans-serif}
 <div class="copy">
 <blockquote>“With wild men, as with wild beasts, the question whether to fight, coax, or run, is a question merely of what is easiest or safest.”</blockquote>
 <div class="attribution">Francis A. Walker, former Commissioner of Indian Affairs, <i>The Indian Question</i>, 1874</div>
-<p class="fact">The median ratified treaty paid <b>1.8 cents</b> an acre. Public land sold for no less than $1.25.</p>
-<div class="source">Median stated payment across 134 ratified treaties, 1784 to 1868</div>
+<p class="fact">The typical ratified treaty paid <b>1.8 cents</b> an acre. From 1800 to 1890 the Native population fell from about 600,000 to <b>250,000</b>.</p>
+<div class="source">Median stated payment across 134 ratified treaties, 1784 to 1868. Population: Russell Thornton, <i>American Indian Holocaust and Survival</i>, 1987</div>
 <h1>A Timeline of the “Indian Problem”</h1></div>
 <div class="author">AUTHOR<span>PROFILE</span></div>
 <script>
@@ -41,13 +41,13 @@ const draw = (tag, attributes, text) => {
   if (text != null) node.textContent = text
   return node
 }
-const left = 1110, right = 2300
+const left = 1190, right = 2300
 const firstYear = annual[0].year, lastYear = annual[annual.length - 1].year
 const x = year => left + (year - firstYear) / (lastYear - firstYear + 1) * (right - left)
 const barWidth = (right - left) / (lastYear - firstYear + 1) * .72
 const panels = [
   { title: 'Treaties and agreements signed', top: 170, height: 200, parts: [['ratified', '#a8432f'], ['unratified', '#e39a86'], ['agreement', '#a3a3a3']] },
-  { title: 'Land ceded, millions of acres', top: 470, height: 200, parts: [['treaty_acres', '#a8432f'], ['other_acres', '#a3a3a3']] },
+  { title: 'Land ceded, millions of acres', top: 470, height: 200, parts: [['treaty_acres', '#a8432f'], ['other_acres', '#a3a3a3']], unit: 1e6 },
   { title: 'Army engagements with Native opponents', top: 770, height: 200, parts: [['engagements', '#2d2d2d']] },
 ]
 for (const panel of panels) {
@@ -65,6 +65,20 @@ for (const panel of panels) {
     }
   }
   draw('line', { x1: left, x2: right, y1: base + .5, y2: base + .5, stroke: '#7d7d7d', 'stroke-width': .7 })
+  const unit = panel.unit || 1
+  const rough = maximum / unit / 3
+  const magnitude = 10 ** Math.floor(Math.log10(rough))
+  const normalized = rough / magnitude
+  const step = (normalized < 1.5 ? 1 : normalized < 3 ? 2 : normalized < 7 ? 5 : 10) * magnitude
+  const minorStep = step / (String(step / magnitude).startsWith('2') ? 4 : 5)
+  const axisX = left - 10
+  draw('line', { x1: axisX + .5, x2: axisX + .5, y1: panel.top, y2: base + .5, stroke: '#7d7d7d', 'stroke-width': .7 })
+  for (let value = 0; value * unit <= maximum + 1e-9; value += minorStep) {
+    const y = base - value * unit / maximum * panel.height
+    const major = Math.abs(value / step - Math.round(value / step)) < 1e-6
+    draw('line', { x1: axisX - (major ? 8 : 4), x2: axisX, y1: y + .5, y2: y + .5, stroke: '#7d7d7d', 'stroke-width': .7 })
+    if (major) draw('text', { x: axisX - 14, y: y + 8, 'font-size': 22, fill: '#5a5a5a', 'text-anchor': 'end' }, Math.round(value))
+  }
 }
 const axis = panels[2].top + panels[2].height
 for (let year = 1800; year <= 1900; year += 20) {
