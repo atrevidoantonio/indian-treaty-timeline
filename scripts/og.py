@@ -9,17 +9,17 @@ author = "Anthony Pérez Eisenbarth"
 profile = "github.com/atrevidoantonio"
 
 page = """<!doctype html><html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;1,400&family=Roboto:wght@400&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;1,400&family=Roboto:wght@400&display=block" rel="stylesheet">
 <style>
 html,body{margin:0;width:2400px;height:1260px;background:#FFFFFF;overflow:hidden;color:#2d2d2d}
 .copy{position:absolute;left:128px;top:0;bottom:190px;width:820px;display:flex;flex-direction:column;justify-content:center}
-blockquote{margin:0;max-width:800px;text-wrap:balance;font:400 40px/1.42 Spectral,Georgia,serif;color:#5a5a5a;text-indent:-.42em}
+blockquote{margin:0;max-width:800px;text-wrap:balance;font:400 40px/1.42 'EB Garamond',serif;color:#5a5a5a;text-indent:-.42em}
 .attribution{margin-top:22px;max-width:700px;font:400 27px/1.38 Roboto,sans-serif;color:#8a8a8a}
-.fact{margin:60px 0 0;max-width:800px;font:400 62px/1.17 Spectral,Georgia,serif;letter-spacing:-.008em;text-wrap:balance}
+.fact{margin:60px 0 0;max-width:800px;font:400 62px/1.17 'EB Garamond',serif;letter-spacing:-.008em;text-wrap:balance}
 .fact b{font-weight:400;color:#a8432f}
 .source{margin-top:22px;max-width:800px;font:400 27px/1.38 Roboto,sans-serif;color:#8a8a8a}
-h1{margin:52px 0 0;font:400 38px/1.25 Spectral,Georgia,serif}
-.author{position:absolute;left:128px;bottom:82px;font:italic 400 34px/1.2 Spectral,Georgia,serif;color:#5a5a5a}
+h1{margin:52px 0 0;font:400 38px/1.25 'EB Garamond',serif}
+.author{position:absolute;left:128px;bottom:82px;font:italic 400 34px/1.2 'EB Garamond',serif;color:#5a5a5a}
 .author span{margin-left:28px;font:400 27px/1 Roboto,sans-serif;font-style:normal;color:#a3a3a3}
 svg{position:absolute;left:0;top:0;font-family:Roboto,sans-serif}
 </style></head><body>
