@@ -8,7 +8,7 @@ from pathlib import Path
 
 from pyproj import Transformer
 from shapely import get_parts, make_valid, union_all
-from shapely.geometry import MultiPolygon, Polygon, mapping, shape
+from shapely.geometry import MultiPolygon, Polygon, box, mapping, shape
 from shapely.ops import transform
 
 # Usage: python scripts/build_cession_map.py "path to the indian-treaty-history repo"
@@ -16,10 +16,17 @@ from shapely.ops import transform
 # following indian_land_cessions.R. Land is the lower 48 less every Royce cession and
 # non-federal taking dated by then, smoothed, plus present reservation and trust land.
 # Land no cession or taking covers stays Indigenous. Alaska and Hawaii are drawn whole. Needs Node (npx mapshaper), shapely and pyproj.
+# Where Royce's schedule gives a tract two dates, the treaty that assigned it and the treaty that ceded it, the tract
+# is dated by the last, and a tract counts as taken only when the last cession covering it is dated. Inside Indian
+# Territory (Oklahoma less the Panhandle) Royce's earlier dates are removal-era exchanges between nations, so only
+# cessions dated from the Unassigned Lands cession of 1889 count there, until the Curtis Act of 1898 ordered the
+# Indian Territory lands allotted; from then only present reservation land in Oklahoma stays Indigenous.
 
 timeline_directory = Path(__file__).resolve().parent.parent
 treaty_site = Path(sys.argv[1]) if len(sys.argv) > 1 else timeline_directory.parent / "indian-treaty-history"
 period_ends = [1814, 1849, 1868, 1911]
+indian_territory_opened = 1889
+indian_territory_allotted = 1898
 
 
 def without_nan(value):
@@ -38,6 +45,8 @@ def read_global(path):
 
 
 geo = read_global(treaty_site / "data" / "geo.js")
+schedule = read_global(treaty_site / "data" / "cessions.js")
+cession_year = {number: max(int(date[:4]) for date in entry["d"] if date) for number, entry in schedule.items() if any(entry["d"])}
 
 atlas_source = os.environ.get("US_ATLAS", "https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json")
 if atlas_source.startswith("http"):
@@ -89,7 +98,10 @@ with tempfile.TemporaryDirectory() as scratch:
     alaska_hawaii = union_all([shape(feature["geometry"]) for feature in state_features if feature["id"] in ("02", "15")])
 
     takings = [
-        (make_valid(transform(to_albers, shape(feature["geometry"]))), int(feature["properties"]["y"]))
+        (
+            make_valid(transform(to_albers, shape(feature["geometry"]))),
+            cession_year.get(str(feature["properties"].get("n")), int(feature["properties"]["y"])),
+        )
         for layer in ("cessions", "outside")
         for feature in features("ceded", layer)
         if feature["geometry"] and feature["properties"].get("y") is not None
@@ -99,9 +111,21 @@ with tempfile.TemporaryDirectory() as scratch:
         make_valid(transform(to_albers, shape(feature["geometry"]))) for feature in features("reservations", "reservations") if feature["geometry"]
     ])).intersection(lower_48)
 
+    oklahoma = make_valid(union_all([
+        make_valid(transform(to_albers, shape(feature["geometry"]))) for feature in state_features if feature["id"] == "40"
+    ]))
+    indian_territory = oklahoma.difference(transform(to_albers, box(-103.1, 36.5, -100.0, 37.1)))
+
     remaining = []
     for end in period_ends:
         taken = union_all([geometry for geometry, year in takings if year <= end])
+        taken = taken.difference(union_all([geometry for geometry, year in takings if year > end]))
+        if end < indian_territory_allotted:
+            taken = taken.difference(indian_territory).union(union_all([
+                geometry.intersection(indian_territory) for geometry, year in takings if indian_territory_opened <= year <= end
+            ]))
+        else:
+            taken = taken.union(indian_territory)
         land = lower_48.difference(taken).buffer(-3000).buffer(6000).buffer(-3000).intersection(lower_48)
         land = make_valid(land.union(reservations))
         remaining.append({
